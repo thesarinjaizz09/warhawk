@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style3.css">
+    <link rel="shortcut icon" href="../static/images/drone.png" type="image/x-icon">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <title>Mission - Warhawk</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+
+<body>
+    <div class="app__content__wrapper">
+        <div class="app__video__log__wrapper" id="vid_parent">
+            <div class="app__video__wrapper" id="video_wrapper">
+                <img src="{{ url_for('video') }}" class="drone__detect" alt="" id="drone_feed">
+                <img src="../static/images/fullscreen.png" class="video_button" id="fullScreen__btn" onclick="fullScreen()">
+                <img src="../static/images/camera.png" alt="" class="video_button" id="vid__btn" onclick="openVideoForm()">
+                <div class="app__video__overlay">
+                    <img src="drone.png" alt="" class="video__drone__icon" title="Connect Warhawk Drone">
+                    <div class="video__drone__span">Connect your Warhawk drone to watch live video stream and AI
+                        detection of the mission!</div>
+                </div>
+            </div>
+            <div class="app__log__wrapper" id="log_wrapper">
+                <div class="app__log__header">
+                    WarHawk Detections
+                </div>
+                <div class="app__log__overlay" id="app_log_overlay">
+                    <div class="overlay">
+                        <img src="../static/images/object.png" alt="" class="video__drone__icon" title="Connect Warhawk Drone">
+                        <div class="video__drone__span">Warhawk Detections</div>
+                    </div>
+                </div>
+
+                <div class="app__log" id="detect_log">
+                </div>
+            </div>
+            <div class="app__log__wrapper" id="drone_data_wrapper">
+                <div class="app__log__header">
+                    Flight Data
+                </div>
+<!--                <div class="app__log__overlay">-->
+<!--                    <div class="overlay">-->
+<!--                        <img src="../static/images/object.png" alt="" class="video__drone__icon" title="Connect Warhawk Drone">-->
+<!--                        <div class="video__drone__span">Warhawk Detections</div>-->
+<!--                    </div>-->
+<!--                </div>-->
+                <div class="flight_wrapper">
+                    <div class="flight">
+                        <div class="flight_data">
+                            <span class="gauge">
+                                Altitude (m)
+                            </span>
+                            <span class="ddata" id="altParam">
+                                0.00
+                            </span>
+                        </div>
+                          <div class="flight_data">
+                            <span class="gauge">
+                                G-Speed (m/s)
+                            </span>
+                            <span class="ddata" id="gspGauge">
+                                0.00
+                            </span>
+                        </div>
+                    </div>
+                     <div class="flight">
+                        <div class="flight_data">
+                            <span class="gauge">
+                                Yaw (deg)
+                            </span>
+                            <span class="ddata" id="yawGauge">
+                                0.00
+                            </span>
+                        </div>
+                          <div class="flight_data">
+                            <span class="gauge">
+                                V-Speed (m/s)
+                            </span>
+                            <span class="ddata" id="vspGauge">
+                                0.00
+                            </span>
+                        </div>
+                    </div>
+                     <div class="flight">
+                        <div class="flight_data">
+                            <span class="gauge">
+                                Battery (%)
+                            </span>
+                            <span class="ddata" id="batGauge">
+                                0.00
+                            </span>
+                        </div>
+                          <div class="flight_data">
+                            <span class="gauge">
+                                Mode (bin)
+                            </span>
+                            <span class="ddata" id="modGauge">
+                                0.00
+                            </span>
+                        </div>
+                    </div>
+                     <div class="flight">
+                        <div class="flight_data">
+                            <span class="gauge">
+                                GCS Dist (m)
+                            </span>
+                            <span class="ddata" id="gcsGauge">
+                                0.00
+                            </span>
+                        </div>
+                          <div class="flight_data">
+                            <span class="gauge">
+                                GPS (bin)
+                            </span>
+                            <span class="ddata" id="gpsGauge">
+                                0.00
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flight">
+                        <div class="flight_data">
+                            <span class="gauge">
+                                Warnings
+                            </span>
+                            <span class="ddata">
+                                0.00
+                            </span>
+                        </div>
+                          <div class="flight_data">
+                            <span class="gauge">
+                                Signal
+                            </span>
+                            <span class="ddata" id="sgnGauge">
+                                0.00
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flight_data_wrapper">
+                        <span class="label">
+                            Drone Id :
+                        </span>
+                        <span class="data" id="did">
+                            000000000
+                        </span>
+                    </div>
+                     <div class="flight_data_wrapper">
+                        <span class="label">
+                            Drone Lcn :
+                        </span>
+                        <span class="data" id="lcnGauge">
+                            00.00000 00.00000
+                        </span>
+                    </div>
+                    <div class="flight_data_wrapper">
+                        <span class="label">
+                            Drone Sync :
+                        </span>
+                        <span class="data" id="dsyn">
+                            Null
+                        </span>
+                    </div>
+                    <div class="flight_data_wrapper">
+                        <span class="label">
+                            Drone Scripts :
+                        </span>
+                        <span class="data" id="dscr">
+                            Null
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="app__drone__data__wrapper" id="data_wrapper">
+            <div class="app__data__header">
+                <span class="text">
+                    Mission
+                </span>
+            </div>
+            <!-- <div class="app__log__overlay">
+                <div class="overlay">
+                    <img src="data.png" alt="" class="video__drone__icon" title="Connect Warhawk Drone">
+                    <div class="video__drone__span">Flight Data</div>
+                </div>
+            </div> -->
+<!--            <div class="app__data__wrapper">-->
+<!--                <div class="data__column">-->
+<!--                    <div class="data__wrapper gr1">-->
+<!--                        <span class="label">-->
+<!--                            Mission Location :-->
+<!--                        </span>-->
+<!--                        <span class="data" id="lcn">-->
+<!--                            Null-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="data__wrapper gr1">-->
+<!--                        <span class="label">-->
+<!--                            Mission Range (m) :-->
+<!--                        </span>-->
+<!--                        <span class="data" id="rng">-->
+<!--                            0-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="data__wrapper gr1">-->
+<!--                        <span class="label">-->
+<!--                            Mission Mode :-->
+<!--                        </span>-->
+<!--                        <span class="data" id="mde">-->
+<!--                            Null-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="data__wrapper gr1">-->
+<!--                        <span class="label">-->
+<!--                            Mission Supervisor :-->
+<!--                        </span>-->
+<!--                        <span class="data" id="spr">-->
+<!--                            Null-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="data__column">-->
+<!--                    <div class="data__wrapper gr2">-->
+<!--                        <span class="label">-->
+<!--                            Humans Detected :-->
+<!--                        </span>-->
+<!--                        <span class="data" id="hmDetect">-->
+<!--                            0-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="data__wrapper gr2">-->
+<!--                        <span class="label">-->
+<!--                            Payloads Mounted :-->
+<!--                        </span>-->
+<!--                        <span class="data" id="payMount">-->
+<!--                            0-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="data__wrapper gr2">-->
+<!--                        <span class="label">-->
+<!--                            Payloads Left :-->
+<!--                        </span>-->
+<!--                        <span class="data" id="payLeft">-->
+<!--                            0-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="data__wrapper gr2">-->
+<!--                        <span class="label">-->
+<!--                            Terrain :-->
+<!--                        </span>-->
+<!--                        <span class="data" id="trn">-->
+<!--                            Null-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="data__column">-->
+<!--                    <div class="data__wrapper">-->
+<!--                        <span class="label">-->
+<!--                            Fleet :-->
+<!--                        </span>-->
+<!--                        <span class="data" id="flt">-->
+<!--                            0-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="data__wrapper">-->
+<!--                        <span class="label">-->
+<!--                            Status :-->
+<!--                        </span>-->
+<!--                        <span class="data" id="sts">-->
+<!--                            Null-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="data__wrapper">-->
+<!--                        <span class="label">-->
+<!--                            Signal :-->
+<!--                        </span>-->
+<!--                        <span class="data" id="sgn">-->
+<!--                            Null-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="data__wrapper">-->
+<!--                        <span class="label">-->
+<!--                            Protocol :-->
+<!--                        </span>-->
+<!--                        <span class="data" id="prt">-->
+<!--                            Null-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="data__column">-->
+<!--                    <div class="btn__wrapper">-->
+<!--                        <span class="label">-->
+<!--                            View Log Files-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="btn__wrapper">-->
+<!--                        <span class="label">-->
+<!--                            Send Heartbeat-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="btn__wrapper">-->
+<!--                        <span class="label">-->
+<!--                            Sync In Drones-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="btn__wrapper">-->
+<!--                        <span class="label">-->
+<!--                            Abort Warhawk-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="data__column">-->
+<!--                    <div class="btn__wrapper">-->
+<!--                        <span class="label">-->
+<!--                            Station Return-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="btn__wrapper">-->
+<!--                        <span class="label">-->
+<!--                            Disable Payload-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="btn__wrapper">-->
+<!--                        <span class="label">-->
+<!--                            Modify Mission-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                    <div class="btn__wrapper">-->
+<!--                        <span class="label">-->
+<!--                            Abort Mission-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+        </div>
+    </div>
+
+    <section class="video_upload" id="video_upload">
+        <div class="new">
+            <span class="new_header">
+                WarHawk Video Detection Algorithms
+            </span>
+            <form method='POST' enctype="multipart/form-data" class="video_form">
+                <div class="file_input_div">
+                    {{form.hidden_tag()}}
+                    {{form.file(class_="custom-file-input")}}
+                </div>
+                <button type="submit" name="favorite" value="x" class="btnCustom">
+                    Submit
+                </button>
+                <span class="btnCustom2" onclick="closeVideoForm()">
+                    Cancel
+                </span>
+            </form>
+        </div>
+        </div>
+    </section>
+</body>
+<script src="../static/script.js"></script>
+<script src="../static/data.js"></script>
+<script src="../static/random.js"></script>
+</html>

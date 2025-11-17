@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style3.css">
+    <link rel="shortcut icon" href="../static/images/drone.png" type="image/x-icon">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <title>Mission Planner - Warhawk</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <!-- <script async
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAO_Zad0jZDuC7hRcwQgxovoMyBeqc5ZlI&callback=console.debug&libraries=maps,marker&v=beta">
+        </script> -->
+</head>
+
+<body>
+    <div class="maps__wrapper">
+        <div class="maps">
+            <span class="app__log__header">
+                Mission Stimulator
+            </span>
+            <div id="maps">
+
+            </div>
+
+            <!-- <gmp-map center="22.861141204833984,86.2412109375" zoom="14" map-id="DEMO_MAP_ID"> -->
+                <!-- <gmp-advanced-marker position="22.861141204833984,86.2412109375" title="Mission Location"> -->
+                <!-- </gmp-advanced-marker> -->
+            <!-- </gmp-map> -->
+        </div>
+        <div class="params">
+            <span class="app__log__header">
+                Mission Planner
+            </span>
+
+            <div class="drone_connect">
+                <div class="drone_params">
+                    <input type="text" placeholder="Drone IP...." class="dinput" id="droneId">
+                    <input type="number" placeholder="Baudrate" class="dinput" id="droneBaud">
+                </div>
+                <div class="plug_wrapper" id="connectBtn" onclick="connectdrn()">
+                    <img src="../static/images/plug.png" alt="" class="plug" id="plug">
+                </div>
+            </div>
+
+            <input type="text" class="dinput" style="margin-top: 20px;"
+                placeholder="Ground Control Station Location (lat, lng)" id="gcslcn">
+            <input type="text" class="dinput" style="margin-top: 10px;" placeholder="Mission Location (lat, lng)"
+                id="lcn">
+            <input type="text" class="dinput" style="margin-top: 10px;" placeholder="Mission Center Coords (lat, lng)" id="clcn">
+            <input type="number" class="dinput" style="margin-top: 10px;" placeholder="Mission Radius (m)" id="rng">
+            <input type="text" class="dinput" style="margin-top: 10px;" placeholder="Mission Altitude (m)" id="alt">
+            <input type="text" class="dinput" style="margin-top: 10px;" placeholder="Mission Supervisor" id="spr">
+            <input type="number" class="dinput" style="margin-top: 10px;" placeholder="Payloads Mounted (pkgs)"
+                id="pld">
+            <input type="text" class="dinput" style="margin-top: 10px;" placeholder="Mission Mode" value="Rescue Grade"
+                readonly>
+            <span class="drnbtn">Stimulate</span>
+            <span class="drnbtn" onclick="storedata()">Start</span>
+        </div>
+    </div>
+</body>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAO_Zad0jZDuC7hRcwQgxovoMyBeqc5ZlI&callback=myMap"></script>
+<script src="../static/data.js"></script>
+
+</html>

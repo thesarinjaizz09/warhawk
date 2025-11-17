@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style3.css">
+    <link rel="shortcut icon" href="drone3.png" type="image/x-icon">
+    <script src="script3.js" defer></script>
+    <title>Warhawk AI</title>
+</head>
+
+<body>
+    <div class="app__content__wrapper">
+        <div class="app__video__log__wrapper">
+            <div class="app__video__wrapper">
+                <img src="dem.png" alt="" class="drone__detect">
+                <!-- <div class="app__video__overlay">
+                    <img src="drone3.png" alt="" class="video__drone__icon" title="Connect Warhawk Drone">
+                    <div class="video__drone__span">Connect your Warhawk drone to watch live video stream and AI
+                        detection of the mission!</div>
+                </div> -->
+            </div>
+            <div class="app__log__wrapper">
+                <div class="app__log__header">
+                    Warhawk Detections
+                </div>
+                <!-- <div class="app__log__overlay">
+                    <div class="overlay">
+                        <img src="object.png" alt="" class="video__drone__icon" title="Connect Warhawk Drone">
+                        <div class="video__drone__span">Warhawk Detections</div>
+                    </div>
+                </div> -->
+
+                <div class="app__log">
+                    <div class="log bgg" id="fstLog">
+                        <img class="log__icon" src="user.png" alt="">
+                        <span>
+                            Person | 0.23 | (95.55 58.36)
+                        </span>
+                    </div>
+                    <div class="log bgr">
+                        <img class="log__icon" src="victim.png" alt="">
+                        <span>
+                            Bus | 0.36 | (23.36 52.36)
+                        </span>
+                    </div>
+                    <div class="log bgb">
+                        <img class="log__icon" src="car.png" alt="">
+                        <span>
+                            Car | 0.58 | (95.55 58.36)
+                        </span>
+                    </div>
+                    <div class="log bgo">
+                        <img class="log__icon" src="emergency.png" alt="">
+                        <span>
+                            Boat | 0.74 | (95.55 58.36)
+                        </span>
+                    </div>
+                    <div class="log bgo">
+                        <img class="log__icon" src="emergency.png" alt="">
+                        <span>
+                            Airplane | 0.23 | (95.55 58.36)
+                        </span>
+                    </div>
+                    <div class="log bgb">
+                        <img class="log__icon" src="car.png" alt="">
+                        <span>
+                            Motorcycle | 0.23 | (95.55 58.36)
+                        </span>
+                    </div>
+                    <div class="log bgb">
+                        <img class="log__icon" src="car.png" alt="">
+                        <span>
+                            Bicycle | 0.23 | (95.55 58.36)
+                        </span>
+                    </div>
+                    <div class="log bgb">
+                        <img class="log__icon" src="car.png" alt="">
+                        <span>
+                            Truck | 0.23 | (95.55 58.36)
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="app__drone__data__wrapper">
+            <div class="app__data__header">
+                <span class="text">
+                    FlightData
+                </span>
+            </div>
+            <!-- <div class="app__log__overlay">
+                <div class="overlay">
+                    <img src="data.png" alt="" class="video__drone__icon" title="Connect Warhawk Drone">
+                    <div class="video__drone__span">Flight Data</div>
+                </div>
+            </div> -->
+            <div class="app__data__wrapper">
+                <div class="data__column">
+                    <div class="data__wrapper gr1">
+                        <span class="label">
+                            Mission Location :
+                        </span>
+                        <span class="data">
+                            54/2 Khagendra...
+                        </span>
+                    </div>
+                    <div class="data__wrapper gr1">
+                        <span class="label">
+                            Mission Range :
+                        </span>
+                        <span class="data">
+                            1000 sq mts
+                        </span>
+                    </div>
+                    <div class="data__wrapper gr1">
+                        <span class="label">
+                            Mission Mode :
+                        </span>
+                        <span class="data">
+                            Rescue Grade
+                        </span>
+                    </div>
+                    <div class="data__wrapper gr1">
+                        <span class="label">
+                            Mission Supervisor :
+                        </span>
+                        <span class="data">
+                            Sarin Jaiswal
+                        </span>
+                    </div>
+                </div>
+                <div class="data__column">
+                    <div class="data__wrapper gr2">
+                        <span class="label">
+                            Drone Location :
+                        </span>
+                        <span class="data">
+                            Jelia para lane...
+                        </span>
+                    </div>
+                    <div class="data__wrapper gr2">
+                        <span class="label">
+                            Drone Altitude :
+                        </span>
+                        <span class="data">
+                            150 mts
+                        </span>
+                    </div>
+                    <div class="data__wrapper gr2">
+                        <span class="label">
+                            Drone Battery :
+                        </span>
+                        <span class="data">
+                            69%
+                        </span>
+                    </div>
+                    <div class="data__wrapper gr2">
+                        <span class="label">
+                            Drone FlyTime :
+                        </span>
+                        <span class="data">
+                            95 minutes
+                        </span>
+                    </div>
+                </div>
+                <div class="data__column">
+                    <div class="data__wrapper">
+                        <span class="label">
+                            Humans :
+                        </span>
+                        <span class="data">
+                            69
+                        </span>
+                    </div>
+                    <div class="data__wrapper">
+                        <span class="label">
+                            Victims :
+                        </span>
+                        <span class="data">
+                            45
+                        </span>
+                    </div>
+                    <div class="data__wrapper">
+                        <span class="label">
+                            Rescuers :
+                        </span>
+                        <span class="data">
+                            09
+                        </span>
+                    </div>
+                    <div class="data__wrapper">
+                        <span class="label">
+                            Payloads Left :
+                        </span>
+                        <span class="data">
+                            56
+                        </span>
+                    </div>
+                </div>
+                <div class="data__column">
+                    <div class="data__wrapper">
+                        <span class="label">
+                            Drones :
+                        </span>
+                        <span class="data">
+                            15
+                        </span>
+                    </div>
+                    <div class="data__wrapper">
+                        <span class="label">
+                            Terrain :
+                        </span>
+                        <span class="data">
+                            Marshy
+                        </span>
+                    </div>
+                    <div class="data__wrapper">
+                        <span class="label">
+                            Signal :
+                        </span>
+                        <span class="data">
+                            Connected
+                        </span>
+                    </div>
+                    <div class="data__wrapper">
+                        <span class="label">
+                            Status :
+                        </span>
+                        <span class="data">
+                            In-Progress
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
